@@ -86,6 +86,24 @@ Authentication version supporting `GET /users/social-search` alongside the API;
 an unavailable or incompatible service fails closed rather than accepting unknown
 recipients.
 
+## Password recovery
+
+Local accounts can change their password under **Settings > Password**. To enable
+forgotten-password emails, configure SMTP under **Settings > Email delivery**.
+Set the API's `PUBLIC_WEB_URL` to the public web application URL (for example,
+`https://library.example.com`). If unset, the API uses `CORS_ORIGIN`, which must
+then be a single web origin. Use HTTPS for public deployments and deploy matching
+versions of the web app, API, and Authentication service. The API and
+Authentication service must share `JWT_ACCESS_SECRET` and communicate over a
+trusted private network or HTTPS.
+When the API is behind trusted reverse proxies, set `TRUST_PROXY_HOPS` to the
+number of trusted hops so recovery rate limits use client addresses. Only set
+this when direct access to the API is restricted to those proxies.
+
+Reset links expire after 30 minutes and work once. Changing or resetting a
+password revokes saved refresh tokens; existing access tokens remain valid until
+they expire. LDAP and OIDC passwords are managed by their identity providers.
+
 ## OPDS
 
 Homebranch exposes an OPDS catalog for e-readers such as KOReader and Thorium.
